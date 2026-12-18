@@ -5,10 +5,10 @@ export const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
   const theme = {
-    primary: "#4E61D3",
-    secondary: "#8b5cf6",
-    background: "#f5f8fc",
-    surface: " #E5E4E2",
+    primary: "#7c3aed",
+    secondary: "#c026d3",
+    background: "#faf5ff",
+    surface: "#f3e8ff",
     shadow:"#EEEEEE",
     text: "#1f2937",
     textLight: "#6b7280",

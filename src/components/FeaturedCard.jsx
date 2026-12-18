@@ -1,35 +1,47 @@
-import React, { useState,useEffect } from 'react'
+import React, { useState } from 'react'
 import Star from '../Helper/Star'
-import { useTheme } from '../context/themeContext'
 import { NavLink } from 'react-router'
 const FeaturedCard = ({product}) => {
     const [cardImg,setCardImg] = useState(product.image)
-       useEffect(()=>{
-          setCardImg(product.image)
-        },[product.image])
-    const theme = useTheme()
   return (
-    <div onMouseOver={()=>setCardImg(product.images[1])} onMouseLeave={()=>setCardImg(product.images[0])}  className="featured-product w-100 card position-relative bg-light border-0" style={{ width: '18rem' }}>
-                            <img style={{height:"200px"}} className="img-fluid card-img-top" src={cardImg} alt="" />
-                            <div className="icons position-absolute d-flex flex-column gap-3" style={{ top: '8px', right: '8px' }}>
-                                <i className="bi bi-heart px-2 py-1 rounded-circle shadow"></i>
-                                <i className="bi bi-eye px-2 py-1 rounded-circle  shadow"></i>
-                            </div>
-                            <div className="card-body p-3 bg-white">
-                                <h4 className="card-title fs-6">{product.name}</h4>
-                                <p className="card-text mt-3 mb-0 fw-semibold fs-5">${product.price}</p>
-                                    <div className="my-2">
-                                    <Star stars={product.rating}/>
-                                    </div>
-                                    <NavLink to={`/singleProduct/${product.id}`}>
-                                    <button  style={{ backgroundColor:product.stock>0? theme.primary:"",color:product.stock>0? theme.background:"" }} className={`btn ${product.stock==0?"text-secondary border bg-light":""}  w-100`}>
-                                    <i className="bi bi-bag-plus"></i>
-                                    {product.stock>0?" Add to Cart":" Sold Out"}
-                                    </button></NavLink>
-                            
-                               
-                            </div>
-                        </div>
+    <div
+      onMouseEnter={()=>setCardImg(product.images[1] || product.images[0])}
+      onMouseLeave={()=>setCardImg(product.images[0])}
+      className="featured-product product-card card position-relative"
+    >
+      <div className="product-card__media">
+        <img className="card-img-top" src={cardImg} alt={product.name}/>
+        <span className={`product-card__badge ${product.stock > 0 ? "" : "product-card__badge--sold"}`}>
+          {product.stock > 0 ? "Bestseller" : "Sold out"}
+        </span>
+        <div className="product-card__actions">
+          <button type="button" className="product-card__icon" aria-label="Add to wishlist">
+            <i className="bi bi-heart"></i>
+          </button>
+          <NavLink to={`/singleProduct/${product.id}`} className="product-card__icon" aria-label={`View ${product.name}`}>
+            <i className="bi bi-eye"></i>
+          </NavLink>
+        </div>
+      </div>
+      <div className="card-body product-card__body">
+        <NavLink to={`/singleProduct/${product.id}`} className="text-decoration-none">
+          <h4 className="card-title text-truncate mb-2">{product.name}</h4>
+        </NavLink>
+        <div className="d-flex align-items-end justify-content-between gap-2">
+          <div>
+            <span className="product-card__price">${product.price}</span>
+            <Star stars={product.rating}/>
+          </div>
+          <NavLink
+            to={`/singleProduct/${product.id}`}
+            className={`product-card__cart ${product.stock > 0 ? "" : "product-card__cart--disabled"}`}
+            aria-label={`View ${product.name}`}
+          >
+            <i className="bi bi-bag-plus"></i>
+          </NavLink>
+        </div>
+      </div>
+    </div>
   )
 }
 
